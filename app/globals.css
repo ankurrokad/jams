@@ -91,10 +91,8 @@ kbd { font: inherit; border: 1px solid rgba(255,255,255,.35); border-radius: 5px
 .title { font-weight: 900; font-size: clamp(30px, 4.3vw, 76px); line-height: 1.14; letter-spacing: -.045em; margin-bottom: 12px; text-wrap: balance; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; animation: rise .9s .15s cubic-bezier(.2, .9, .2, 1) both; }
 .artist { font-size: clamp(16px, 1.6vw, 24px); color: color-mix(in srgb, var(--c2) 55%, white); animation: rise .9s .28s cubic-bezier(.2, .9, .2, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(36px) skewY(3deg); filter: blur(8px) } }
-.progress { display: flex; align-items: center; gap: 14px; margin-top: 32px; font-size: 13px; font-variant-numeric: tabular-nums; pointer-events: none; }
-.bar { position: relative; flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.2); }
-.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: linear-gradient(90deg, var(--c1), var(--c2)); transition: width .3s linear; }
-.bar b { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 3px var(--c2); transition: left .3s linear; }
+.progress { height: 2px; margin-top: 32px; border-radius: 2px; overflow: hidden; background: rgba(255,255,255,.14); }
+.progress i { display: block; height: 100%; background: rgba(255,255,255,.55); transform-origin: left; transition: transform .3s linear; }
 
 /* ───── lyrics: chunky extruded type floating in front of the record ───── */
 .lyrics { position: relative; z-index: 5; height: min(46vh, calc(var(--S) * .8)); margin: 0 0 26px calc(var(--S) * -.2); display: flex; align-items: center; perspective: 1100px; pointer-events: none; }

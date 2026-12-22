@@ -7,11 +7,6 @@ import { Lyrics, useLyrics } from "./Lyrics";
 /* ───────────────────────── helpers ───────────────────────── */
 
 const artUrl = (id: string) => `/api/art?v=${id}`;
-const fmt = (s: number) => {
-  if (!isFinite(s) || s < 0) s = 0;
-  const m = Math.floor(s / 60);
-  return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-};
 const FALLBACK = ["#ff3d81", "#7c5cff", "#16081f"] as const;
 
 function Art({ id, className, alt = "" }: { id: string; className?: string; alt?: string }) {
@@ -507,9 +502,7 @@ export default function Radio() {
           <h1 key={current?.id} className="title">{title}</h1>
           <p key={(current?.id ?? "") + "a"} className="artist">{current?.artist}</p>
           <div className="progress" aria-hidden>
-            <span>{fmt(progress.t)}</span>
-            <div className="bar"><i style={{ width: `${pct * 100}%` }} /><b style={{ left: `${pct * 100}%` }} /></div>
-            <span>{progress.d ? fmt(progress.d) : "--:--"}</span>
+            <i style={{ transform: `scaleX(${pct})` }} />
           </div>
         </div>
       </section>
