@@ -2,10 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ResolveResult, Track } from "@/lib/types";
-import DEFAULT_STATION from "@/lib/default-station.json";
+import DEFAULT_STATIONS from "@/lib/default-stations.json";
 
 const STORE_KEY = "jams.stations.v1";
 const VOLUME_KEY = "jams.volume.v1";
+
+const DEFAULTS = DEFAULT_STATIONS as ResolveResult[];
+// Saved queues can hold a default, including the retired "Let's Start Here.": only visitor additions are kept.
+const BUILT_IN = new Set([...DEFAULTS.map((s) => s.source.id), "OLAK5uy_k1AolFP1kwiJrM7P2s59dArngg6bdaXi0"]);
+const addedOnly = (stations: ResolveResult[]) => stations.filter((s) => !BUILT_IN.has(s.source.id));
 
 declare global {
   interface Window {
@@ -110,7 +115,7 @@ export function useRadio() {
 
   const persist = useCallback(() => {
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(stationsRef.current));
+      localStorage.setItem(STORE_KEY, JSON.stringify(addedOnly(stationsRef.current)));
     } catch {}
   }, []);
 
@@ -183,8 +188,7 @@ export function useRadio() {
           setVolumeState(v);
         }
       } catch {}
-      if (!Array.isArray(saved) || !saved.length) saved = [DEFAULT_STATION as ResolveResult];
-      stationsRef.current = saved;
+      stationsRef.current = [...DEFAULTS, ...(Array.isArray(saved) ? addedOnly(saved) : [])];
       rebuildPool();
       sync();
 
