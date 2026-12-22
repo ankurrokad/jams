@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRadio } from "./useRadio";
 import { Lyrics, useLyrics } from "./Lyrics";
+import { SITE } from "@/lib/site";
 
 /* ───────────────────────── helpers ───────────────────────── */
 
@@ -395,7 +396,7 @@ export default function Radio() {
   }, [current?.id]);
 
   useEffect(() => {
-    document.title = current ? `${current.title} · jams` : "jams";
+    document.title = current ? `${current.title} · ${SITE.name}` : SITE.title;
   }, [current]);
 
   const close = useCallback(() => {
