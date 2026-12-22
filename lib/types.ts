@@ -13,6 +13,3 @@ export type Source = {
 };
 
 export type ResolveResult = { source: Source; tracks: Track[] };
-
-// Lil Yachty — "Let's Start Here." (official album playlist on YouTube Music)
-export const DEFAULT_PLAYLIST = "OLAK5uy_k1AolFP1kwiJrM7P2s59dArngg6bdaXi0";

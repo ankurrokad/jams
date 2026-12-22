@@ -365,6 +365,54 @@ function Volume({ volume, silent, onMute, onVolume }: { volume: number; silent: 
   );
 }
 
+/* ───────────────────── header links ───────────────────── */
+
+function Links() {
+  const [copied, setCopied] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (copied === null) return;
+    const t = setTimeout(() => setCopied(null), 2200);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.shareUrl);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <nav className="links" aria-label="Links">
+      <span className="copied" role="status">
+        {copied === null ? "" : copied ? "Link copied" : SITE.shareUrl}
+      </span>
+      <button className="icon-btn" onClick={share} aria-label="Copy link to share" title="Copy link to share">
+        <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          {copied ? (
+            <path d="M4.5 12.5l5 5 10-11" />
+          ) : (
+            <path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l2.7-2.7a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5M14 10.5a4.5 4.5 0 0 0-6.6-.4l-2.7 2.7a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5" />
+          )}
+        </svg>
+      </button>
+      <a className="icon-btn" href={SITE.repoUrl} target="_blank" rel="noreferrer" aria-label="Source code on GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+      </a>
+      <a className="icon-btn" href={SITE.authorUrl} target="_blank" rel="noreferrer" aria-label="Made by Ankur: ankur.work" title="ankur.work">
+        <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+        </svg>
+      </a>
+    </nav>
+  );
+}
+
 /* ───────────────────── main ───────────────────── */
 
 const SHOWN = 60;
@@ -462,6 +510,7 @@ export default function Radio() {
 
       <header className="top">
         <span className="logo-word">jams</span>
+        <Links />
       </header>
 
       <section className="stage">
@@ -511,11 +560,10 @@ export default function Radio() {
       <footer className="dock">
         <Volume volume={r.volume} silent={silent} onMute={r.toggleMute} onVolume={r.setVolume} />
         <p className="hint" role="status">{r.blocked ? "Click anywhere for sound" : ""}</p>
-        <button ref={openerRef} className="queue-btn" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="queue">
+        <button ref={openerRef} className="icon-btn queue-btn" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="queue" aria-label="Queue" title="Queue">
           <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M4 6.5h16M4 12h16M4 17.5h9" />
           </svg>
-          Queue
         </button>
       </footer>
 
